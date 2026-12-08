@@ -68,5 +68,18 @@ After training, run the prediction script with an image path:
 - Extend support to buffalo breeds.
 - Develop a user-friendly prediction interface.
 
+  ## Live API
+
+API URL: https://breedai-15us.onrender.com
+
+API Documentation: https://breedai-15us.onrender.com/docs
+
+## Prediction
+
+Upload a cattle image through the `/predict` endpoint to get:
+- Predicted cattle breed
+- Confidence score
+- Top 3 breed predictions
+
 ---
 **BreedAI – AI-Powered Cattle Breed Recognition**
