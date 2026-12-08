@@ -1,3 +1,4 @@
+
 import tensorflow as tf
 import numpy as np
 import json
@@ -5,33 +6,29 @@ import argparse
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
+MODEL_PATH = BASE / "models" / "breedai_model.keras"
+CLASS_PATH = BASE / "class_names.json"
 
-parser = argparse.ArgumentParser()
+parser = argparse.ArgumentParser(description="BreedAI Cattle Breed Recognition")
 parser.add_argument("image_path", help="Path to cattle image")
 args = parser.parse_args()
 
-model_path = BASE / "breedai_model.keras"
-class_path = BASE / "class_names.json"
 image_path = Path(args.image_path)
 
-if not model_path.exists() or not class_path.exists():
-    raise FileNotFoundError("Train the model first.")
+if not MODEL_PATH.exists():
+    raise FileNotFoundError("Trained model not found in models folder.")
 
-if not image_path.exists():
-    raise FileNotFoundError(f"Image not found: {image_path}")
+model = tf.keras.models.load_model(MODEL_PATH)
 
-model = tf.keras.models.load_model(model_path)
+with open(CLASS_PATH) as f:
+    classes = json.load(f)
 
-with open(class_path) as f:
-    class_names = json.load(f)
-
-img = tf.keras.utils.load_img(image_path, target_size=(224, 224))
+img = tf.keras.utils.load_img(image_path, target_size=(160, 160))
 arr = tf.keras.utils.img_to_array(img)
 arr = tf.expand_dims(arr, 0)
 
 predictions = model.predict(arr, verbose=0)[0]
-top_indices = np.argsort(predictions)[::-1][:3]
 
-print("\nBreedAI Prediction")
-for i in top_indices:
-    print(f"{class_names[i]}: {predictions[i]*100:.2f}%")
+print("\\nBREEDAI PREDICTION")
+for i in np.argsort(predictions)[::-1][:3]:
+    print(f"{classes[i]}: {predictions[i]*100:.2f}%")
