@@ -8,7 +8,7 @@ import tensorflow as tf
 from PIL import Image, UnidentifiedImageError
 from fastapi import FastAPI, UploadFile, File, HTTPException
 
-BASE_DIR = Path("/content/BreedAI")
+BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "models" / "breedai_model.keras"
 CLASS_PATH = BASE_DIR / "class_names.json"
 
