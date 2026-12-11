@@ -1,5 +1,11 @@
 # 🐄 BreedAI – Cattle Breed Recognition System
 
+ ## Live API
+
+API URL: https://breedai-15us.onrender.com
+
+API Documentation: https://breedai-15us.onrender.com/docs
+
 ## About the Project
 BreedAI is an AI-based cattle breed recognition system that uses Deep Learning and Transfer Learning to identify cattle breeds from images.
 
@@ -67,12 +73,6 @@ After training, run the prediction script with an image path:
 - Improve classification accuracy through model training and fine-tuning.
 - Extend support to buffalo breeds.
 - Develop a user-friendly prediction interface.
-
-  ## Live API
-
-API URL: https://breedai-15us.onrender.com
-
-API Documentation: https://breedai-15us.onrender.com/docs
 
 ## Prediction
 
